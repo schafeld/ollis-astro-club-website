@@ -82,7 +82,37 @@ const themeButtonLabel = computed(() =>
             :aria-label="languageButtonLabel"
             :title="languageButtonLabel"
           >
-            {{ currentLocale === 'de' ? '🇬🇧 EN' : '🇩🇪 DE' }}
+            <span class="flex items-center gap-1.5">
+              <svg
+                v-if="currentLocale === 'de'"
+                viewBox="0 0 48 30"
+                class="h-3.5 w-4 shrink-0"
+                aria-hidden="true"
+              >
+                <clipPath id="flag-uk-clip"><rect width="48" height="30" rx="4" /></clipPath>
+                <g clip-path="url(#flag-uk-clip)">
+                  <rect width="48" height="30" fill="#012169" />
+                  <path d="M0 0 48 30M48 0 0 30" stroke="#fff" stroke-width="6" />
+                  <path d="M0 0 48 30M48 0 0 30" stroke="#C8102E" stroke-width="2.4" />
+                  <path d="M24 0v30M0 15h48" stroke="#fff" stroke-width="10" />
+                  <path d="M24 0v30M0 15h48" stroke="#C8102E" stroke-width="6" />
+                </g>
+              </svg>
+              <svg
+                v-else
+                viewBox="0 0 48 30"
+                class="h-3.5 w-4 shrink-0"
+                aria-hidden="true"
+              >
+                <clipPath id="flag-de-clip"><rect width="48" height="30" rx="4" /></clipPath>
+                <g clip-path="url(#flag-de-clip)">
+                  <rect width="48" height="10" fill="#000" />
+                  <rect y="10" width="48" height="10" fill="#DD0000" />
+                  <rect y="20" width="48" height="10" fill="#FFCE00" />
+                </g>
+              </svg>
+              {{ currentLocale === 'de' ? 'EN' : 'DE' }}
+            </span>
           </NuxtLink>
           <button
             type="button"
