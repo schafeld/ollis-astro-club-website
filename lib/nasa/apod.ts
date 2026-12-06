@@ -16,6 +16,14 @@ export interface VideoEmbedInfo {
 const NASA_DEMO_KEY = 'DEMO_KEY';
 let hasWarnedAboutDemoKey = false;
 
+const APOD_TIMEOUT_MS = 8_000;
+const RETRY_DELAYS_MS = [400, 1_200];
+
+// Last successful APOD response, kept so the page can still render during
+// NASA outages: api.nasa.gov's APOD backend intermittently returns 503s
+// while the rest of api.nasa.gov is up.
+let lastGoodApod: ApodData | null = null;
+
 export function getVideoEmbedUrl(url: string): VideoEmbedInfo {
   const youtubeMatch = url.match(/(?:youtube\.com\/watch\?v=|youtu\.be\/)([a-zA-Z0-9_-]+)/);
 
@@ -52,13 +60,41 @@ export async function fetchApodFromNasa(): Promise<ApodData | null> {
   }
 
   try {
-    return await $fetch<ApodData>('https://api.nasa.gov/planetary/apod', {
-      params: { api_key: apiKey },
-    });
+    const data = await fetchApodWithRetries(apiKey);
+    lastGoodApod = data;
+    return data;
   } catch (error) {
-    console.error('Error fetching NASA APOD:', error);
+    const message = error instanceof Error ? error.message.replace(/api_key=[^&\s]+/, 'api_key=REDACTED') : error;
+    console.error('Error fetching NASA APOD:', message);
+    if (lastGoodApod) {
+      console.warn(`NASA API unavailable, serving cached APOD from ${lastGoodApod.date}`);
+      return lastGoodApod;
+    }
     return null;
   }
+}
+
+async function fetchApodWithRetries(apiKey: string): Promise<ApodData> {
+  let lastError: unknown;
+
+  for (let attempt = 1; attempt <= RETRY_DELAYS_MS.length + 1; attempt++) {
+    if (attempt > 1) {
+      await new Promise((resolve) => setTimeout(resolve, RETRY_DELAYS_MS[attempt - 2]));
+    }
+
+    try {
+      return await $fetch<ApodData>('https://api.nasa.gov/planetary/apod', {
+        params: { api_key: apiKey },
+        timeout: APOD_TIMEOUT_MS,
+        retry: 0,
+      });
+    } catch (error) {
+      lastError = error;
+      console.warn(`NASA APOD request attempt ${attempt} failed`);
+    }
+  }
+
+  throw lastError;
 }
 
 export async function getApod(): Promise<ApodData | null> {
