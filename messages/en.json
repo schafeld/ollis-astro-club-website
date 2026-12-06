@@ -24,6 +24,7 @@
       "date": "Date",
       "copyright": "Copyright",
       "error": "Error loading NASA image",
+      "errorHint": "You can find today's picture directly on the NASA website:",
       "videoNote": "Today's feature is a video!",
       "externalVideo": "Video cannot be directly embedded",
       "viewOnNasa": "View video on NASA →",

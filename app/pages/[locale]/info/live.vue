@@ -134,6 +134,19 @@ useHead({
       <p class="font-body text-center text-lg text-[var(--foreground)] opacity-70">
         {{ t('info.apod.error') }}
       </p>
+      <div class="space-y-1 text-center">
+        <p class="font-body text-sm text-[var(--foreground)] opacity-70">
+          {{ t('info.apod.errorHint') }}
+        </p>
+        <a
+          href="https://apod.nasa.gov/apod/astropix.html"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="text-[var(--accent-blue)] underline hover:text-[var(--accent)]"
+        >
+          → apod.nasa.gov
+        </a>
+      </div>
     </div>
   </div>
 </template>
