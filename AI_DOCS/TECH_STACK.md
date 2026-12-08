@@ -102,9 +102,6 @@ NEXT_PUBLIC_SANITY_PROJECT_ID=
 NEXT_PUBLIC_SANITY_DATASET=
 NEXT_PUBLIC_SANITY_API_VERSION=
 
-# NASA
-NASA_API_KEY=
-
 # Optional site metadata / compatibility
 NUXT_PUBLIC_SITE_URL=https://www.ollis-astro-club.com
 ```

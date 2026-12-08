@@ -113,11 +113,11 @@ Current CMS-backed surfaces:
 
 - NASA APOD via `lib/nasa/apod.ts`
 
-If `NASA_API_KEY` is missing, the APOD helper falls back to NASA's `DEMO_KEY` for development.
+The APOD helper reads the keyless `https://science.nasa.gov/wp-json/wp/v2/apod-basic` feed.
 
 ## Environment Loading
 
-The root `nuxt.config.ts` loads `.env.local` and `.env` from the repository root before building `runtimeConfig`. This is required because public Sanity configuration and NASA configuration are injected into the build.
+The root `nuxt.config.ts` loads `.env.local` and `.env` from the repository root before building `runtimeConfig`. This is required because public Sanity configuration is injected into the build.
 
 Supported public Sanity env names:
 

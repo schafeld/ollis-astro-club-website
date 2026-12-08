@@ -27,7 +27,6 @@ The GitHub Actions workflow in `.github/workflows/deploy.yml` deploys by SSH to 
 | `NUXT_PUBLIC_SANITY_DATASET` or `NEXT_PUBLIC_SANITY_DATASET` | Yes, if Sanity is active | Sanity dataset name |
 | `NUXT_PUBLIC_SANITY_API_VERSION` or `NEXT_PUBLIC_SANITY_API_VERSION` | No | Optional Sanity API version override |
 | `SANITY_API_TOKEN` | Optional | Needed only for server-side mutations or tooling |
-| `NASA_API_KEY` | Recommended | NASA API key for APOD; `DEMO_KEY` fallback is used in dev if missing |
 | `DATABASE_URL` | Later | Reserved for future database-backed features |
 | `NUXT_PUBLIC_SITE_URL` | Recommended | Public site URL for Nuxt runtime/public config |
 
@@ -42,8 +41,6 @@ Sanity public config is embedded into the client bundle at build time. After cha
 - `NEXT_PUBLIC_SANITY_DATASET`
 - `NEXT_PUBLIC_SANITY_API_VERSION`
 
-`NASA_API_KEY` is read through Nuxt runtime config and also requires a rebuild in the current deployment flow because the app is rebuilt on deploy and started as a compiled Nitro server.
-
 ## Local Development
 
 Edit the existing root `.env.local` file.
@@ -56,9 +53,6 @@ Example:
 # Sanity
 NEXT_PUBLIC_SANITY_PROJECT_ID=f18pduhr
 NEXT_PUBLIC_SANITY_DATASET=production
-
-# NASA
-NASA_API_KEY=your-nasa-key
 
 # Compatibility / general app metadata
 NUXT_PUBLIC_SITE_URL=http://localhost:3000
@@ -94,9 +88,6 @@ NEXT_PUBLIC_SANITY_DATASET=production
 
 # Optional explicit API version
 # NEXT_PUBLIC_SANITY_API_VERSION=2025-03-01
-
-# NASA
-NASA_API_KEY=<your-nasa-api-key>
 
 # Optional compatibility metadata
 NUXT_PUBLIC_SITE_URL=https://www.ollis-astro-club.com

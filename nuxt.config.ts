@@ -47,7 +47,6 @@ export default defineNuxtConfig({
     plugins: [tailwindcss()],
   },
   runtimeConfig: {
-    nasaApiKey: process.env.NASA_API_KEY ?? '',
     public: {
       sanityProjectId:
         process.env.NUXT_PUBLIC_SANITY_PROJECT_ID ?? process.env.NEXT_PUBLIC_SANITY_PROJECT_ID ?? '',

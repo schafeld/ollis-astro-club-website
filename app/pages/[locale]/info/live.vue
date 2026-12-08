@@ -28,14 +28,6 @@ const videoInfo = computed(() => {
   return apod.value && apod.value.media_type === 'video' ? getVideoEmbedUrl(apod.value.url) : null;
 });
 
-const sourceUrl = computed(() => {
-  if (!apod.value) {
-    return null;
-  }
-
-  return `https://apod.nasa.gov/apod/ap${apod.value.date.replace(/-/g, '').slice(2)}.html`;
-});
-
 useHead({
   htmlAttrs: {
     lang: routeLocale.value,
@@ -110,9 +102,9 @@ useHead({
           <p class="font-body text-sm leading-relaxed text-[var(--foreground)] apod-explanation">
             {{ apod.explanation }}
           </p>
-          <p v-if="sourceUrl" class="font-body text-xs">
+          <p class="font-body text-xs">
             <a
-              :href="sourceUrl"
+              :href="apod.permalink"
               target="_blank"
               rel="noopener noreferrer"
               class="text-[var(--accent-blue)] underline hover:text-[var(--accent)]"
@@ -120,8 +112,8 @@ useHead({
               → {{ t('info.apod.sourceLink') }}
             </a>
           </p>
-          <p v-if="apod.copyright" class="font-body text-xs text-[var(--foreground)] opacity-60">
-            {{ t('info.apod.copyright') }}: {{ apod.copyright }}
+          <p v-if="apod.credit" class="font-body text-xs text-[var(--foreground)] opacity-60">
+            {{ t('info.apod.credit') }}: {{ apod.credit }}
           </p>
         </div>
       </div>
@@ -139,12 +131,12 @@ useHead({
           {{ t('info.apod.errorHint') }}
         </p>
         <a
-          href="https://apod.nasa.gov/apod/astropix.html"
+          href="https://science.nasa.gov/apod/"
           target="_blank"
           rel="noopener noreferrer"
           class="text-[var(--accent-blue)] underline hover:text-[var(--accent)]"
         >
-          → apod.nasa.gov
+          → science.nasa.gov/apod
         </a>
       </div>
     </div>
