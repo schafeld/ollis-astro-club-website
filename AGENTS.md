@@ -56,7 +56,7 @@ This repository root now contains the primary Nuxt 4 application for Ollis Astro
   - `NUXT_PUBLIC_SANITY_DATASET` or `NEXT_PUBLIC_SANITY_DATASET`
   - `NUXT_PUBLIC_SANITY_API_VERSION` or `NEXT_PUBLIC_SANITY_API_VERSION`
 - Root `.env.local` is loaded directly by the Nuxt config so deployment and local development can keep using the repo-root env file.
-- NASA APOD uses the server-only `NASA_API_KEY` runtime config entry.
+- NASA APOD is read from the keyless `https://science.nasa.gov/wp-json/wp/v2/apod-basic` feed (see `lib/nasa/apod.ts`).
 - Content pages should use `useAsyncData()` with the local Sanity helpers instead of calling the client directly in templates.
 - Rich text should render through `app/components/sanity/PortableTextRenderer.vue`.
 

@@ -22,7 +22,7 @@
     "apod": {
       "title": "NASA Picture of the Day",
       "date": "Date",
-      "copyright": "Copyright",
+      "credit": "Image credit",
       "error": "Error loading NASA image",
       "errorHint": "You can find today's picture directly on the NASA website:",
       "videoNote": "Today's feature is a video!",
