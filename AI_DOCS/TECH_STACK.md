@@ -39,6 +39,7 @@ Current approach:
 | **@sanity/client** | GROQ content fetches |
 | **@sanity/image-url** | Sanity image URLs |
 | **@portabletext/vue** | Portable Text rendering |
+| **sanity** (in `studio/`) | Sanity Studio, the editing interface |
 
 Nuxt uses a local Sanity layer:
 
@@ -72,6 +73,7 @@ npm run dev
 npm run build
 npm run preview
 npm run start
+npm run studio
 ```
 
 `npm run start` runs the built Nitro server using `node .output/server/index.mjs`.
@@ -80,6 +82,7 @@ npm run start
 
 ```text
 repo root/                  # deployed Nuxt app
+studio/                    # Sanity Studio (own package.json)
 ollis-astro-club-next-js/  # legacy Next.js reference app
 ```
 
@@ -87,7 +90,6 @@ The legacy Next app still contains:
 
 - previous React implementation details
 - old Storybook setup
-- Sanity schema source under `ollis-astro-club-next-js/lib/sanity/schemas/`
 
 ## Environment Variables in Active Use
 

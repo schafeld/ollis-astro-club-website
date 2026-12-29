@@ -1,6 +1,5 @@
 /**
  * Link document schema for the Info > Links & Tips page.
- * Copy this file into your Sanity Studio project's schemas/ folder.
  */
 import { defineType } from 'sanity';
 

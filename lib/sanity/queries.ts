@@ -6,29 +6,48 @@ const HOMEPAGE_QUERY = `
   }
 `;
 
-const NEWS_LIST_QUERY = `
-  *[_type == "newsPost" && defined(slug.current)]
-  | order(publishedAt desc)[0...20]{
-    _id,
-    "title": title[$locale],
-    slug,
-    publishedAt,
-    "excerpt": excerpt[$locale],
-    image
-  }
+// Newest first; `_id` breaks ties so that pagination stays stable.
+const NEWS_ORDER = 'order(publishedAt desc, _id desc)';
+
+// Text is served in the requested language; German only fills in for a missing translation.
+const NEWS_PREVIEW_FIELDS = `
+  _id,
+  "title": coalesce(title[$locale], title.de),
+  slug,
+  publishedAt,
+  image
 `;
 
-const NEWS_POST_QUERY = `
-  *[_type == "newsPost" && slug.current == $slug][0]{
-    _id,
-    "title": title[$locale],
-    slug,
-    publishedAt,
-    "excerpt": excerpt[$locale],
-    "body": body[$locale],
-    image,
-    author
+const NEWS_ARTICLE_FIELDS = `
+  ${NEWS_PREVIEW_FIELDS},
+  "excerpt": coalesce(excerpt[$locale], excerpt.de),
+  "body": coalesce(body[$locale], body.de),
+  author
+`;
+
+/**
+ * Homepage news. `featured` is the latest article ticked as "Featured on homepage" in
+ * the Studio, or simply the newest article if none is ticked. `latest` holds one article
+ * more than the homepage shows, because the featured one may be among them.
+ */
+const HOMEPAGE_NEWS_QUERY = `{
+  "featured": coalesce(
+    *[_type == "newsPost" && defined(slug.current) && featured == true] | ${NEWS_ORDER}[0],
+    *[_type == "newsPost" && defined(slug.current)] | ${NEWS_ORDER}[0]
+  ){${NEWS_ARTICLE_FIELDS}},
+  "latest": *[_type == "newsPost" && defined(slug.current)] | ${NEWS_ORDER}[0...5]{${NEWS_PREVIEW_FIELDS}}
+}`;
+
+const NEWS_LIST_QUERY = `{
+  "total": count(*[_type == "newsPost" && defined(slug.current)]),
+  "posts": *[_type == "newsPost" && defined(slug.current)] | ${NEWS_ORDER}[$start...$end]{
+    ${NEWS_PREVIEW_FIELDS},
+    "excerpt": coalesce(excerpt[$locale], excerpt.de)
   }
+}`;
+
+const NEWS_POST_QUERY = `
+  *[_type == "newsPost" && slug.current == $slug][0]{${NEWS_ARTICLE_FIELDS}}
 `;
 
 const LINKS_QUERY = `
@@ -57,6 +76,7 @@ const IMPRESSUM_QUERY = `
  */
 export const SANITY_QUERIES = {
   homepage: HOMEPAGE_QUERY,
+  homepageNews: HOMEPAGE_NEWS_QUERY,
   newsList: NEWS_LIST_QUERY,
   newsPost: NEWS_POST_QUERY,
   links: LINKS_QUERY,

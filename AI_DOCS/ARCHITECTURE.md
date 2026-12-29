@@ -4,7 +4,7 @@
 
 Olli's Astro Club now runs as a Nuxt 4 application at the repository root. The architecture uses Vue 3, TypeScript, server-rendered content pages, manual locale-prefixed routes, and a small Sanity integration layer for CMS-backed content.
 
-The old Next.js implementation is still present in `ollis-astro-club-next-js/` as a behavioral reference and as the current schema source of truth for Sanity Studio sync.
+The old Next.js implementation is still present in `ollis-astro-club-next-js/` as a behavioral reference. The Sanity Studio with the CMS schema lives in `studio/`.
 
 ## Current Application Shape
 
@@ -17,6 +17,7 @@ Repo Root (Nuxt 4 app)
 │   │   ├── AppHeader.vue
 │   │   ├── AppFooter.vue
 │   │   ├── FortuneWheel.vue
+│   │   ├── news/{NewsArticle,NewsPagination,NewsPreviewList}.vue
 │   │   └── sanity/PortableTextRenderer.vue
 │   └── pages/
 │       ├── [locale]/...
@@ -24,9 +25,11 @@ Repo Root (Nuxt 4 app)
 ├── i18n/i18n.config.ts
 ├── lib/
 │   ├── nasa/apod.ts
+│   ├── news.ts
 │   └── sanity/{client,env,image,queries}.ts
 ├── messages/{de,en}.json
 ├── public/
+├── studio/                  # Sanity Studio (own package.json)
 └── nuxt.config.ts
 
 Legacy reference app
@@ -103,11 +106,13 @@ The live app queries Sanity via:
 
 Current CMS-backed surfaces:
 
-- homepage
-- news list
+- homepage (texts, featured and latest news)
+- news list (six per page)
 - news detail
 - info links
 - impressum
+
+Content types are defined in `studio/schemaTypes/`. See [SANITY.md](SANITY.md).
 
 ### External APIs
 
@@ -131,7 +136,6 @@ The directory `ollis-astro-club-next-js/` is no longer the deployed site. It rem
 
 - comparing unfinished Vue routes with their old React behavior
 - preserving Storybook and old React tests until a Vue replacement exists
-- keeping the Sanity schema source of truth under `ollis-astro-club-next-js/lib/sanity/schemas/`
 
 ## Current Gaps
 

@@ -1,19 +1,17 @@
 <script setup lang="ts">
+import {
+  NEWS_PAGE_SIZE,
+  formatNewsDate,
+  newsImageUrl,
+  newsPagePath,
+  newsPostPath,
+  parseNewsPage,
+  type NewsListPage,
+} from '~~/lib/news';
 import { sanityFetch } from '~~/lib/sanity/client';
-import { urlFor } from '~~/lib/sanity/image';
 
-interface SanityImage {
-  asset?: { _ref: string };
-}
-
-interface NewsPost {
-  _id: string;
-  title: string;
-  slug: { current: string };
-  publishedAt: string;
-  excerpt: string | null;
-  image?: SanityImage;
-}
+// Treat every ?page=N as a page of its own, so the old list stays visible until the new one is loaded.
+definePageMeta({ key: (route) => route.fullPath });
 
 const supportedLocales = ['de', 'en'] as const;
 type SupportedLocale = (typeof supportedLocales)[number];
@@ -30,25 +28,42 @@ if (!supportedLocales.includes(routeLocale.value as SupportedLocale)) {
 const { t, locale } = useI18n();
 locale.value = routeLocale.value;
 
-const { data: posts } = await useAsyncData(
-  () => `news-${routeLocale.value}`,
+const currentPage = computed(() => parseNewsPage(route.query.page));
+
+const { data: news } = await useAsyncData(
+  () => `news-${routeLocale.value}-${currentPage.value}`,
   () =>
-    sanityFetch<NewsPost[]>({
+    sanityFetch<NewsListPage>({
       queryId: 'newsList',
-      params: { locale: routeLocale.value },
-    }).then((result) => result ?? []),
+      params: {
+        locale: routeLocale.value,
+        start: (currentPage.value - 1) * NEWS_PAGE_SIZE,
+        end: currentPage.value * NEWS_PAGE_SIZE,
+      },
+    }),
   {
-    watch: [routeLocale],
+    watch: [routeLocale, currentPage],
   },
 );
 
-function formatDate(date: string) {
-  return new Date(date).toLocaleDateString(routeLocale.value === 'de' ? 'de-DE' : 'en-US');
+const posts = computed(() => news.value?.posts ?? []);
+const totalPages = computed(() =>
+  Math.max(1, Math.ceil((news.value?.total ?? 0) / NEWS_PAGE_SIZE)),
+);
+
+// Past the end, e.g. an old bookmark: continue on the last page.
+if (news.value && currentPage.value > totalPages.value) {
+  await navigateTo(newsPagePath(routeLocale.value, totalPages.value), { replace: true });
 }
 
-function getImageUrl(image?: SanityImage) {
-  return image ? urlFor(image)?.width(600).height(340).url() ?? null : null;
-}
+// Nuxt does not scroll when only the query changes: start new pages at the top, and
+// return to the previous position on back/forward.
+const { isHydrating } = useNuxtApp();
+onMounted(() => {
+  if (!isHydrating) {
+    window.scrollTo(window.history.state?.scroll ?? { left: 0, top: 0 });
+  }
+});
 
 useHead({
   htmlAttrs: {
@@ -62,16 +77,16 @@ useHead({
   <div class="space-y-6">
     <h1 class="font-heading text-3xl font-bold text-[var(--foreground)]">{{ t('nav.news') }}</h1>
 
-    <div v-if="posts && posts.length > 0" class="grid gap-6 md:grid-cols-2">
+    <div v-if="posts.length > 0" class="grid gap-6 md:grid-cols-2">
       <NuxtLink
         v-for="post in posts"
         :key="post._id"
-        :to="`/${routeLocale}/news/${post.slug.current}`"
+        :to="newsPostPath(routeLocale, post.slug.current)"
         class="wobbly-md flex flex-col gap-3 border-[3px] border-[var(--border-color)] bg-[var(--background)] p-5 no-underline shadow-[4px_4px_0px_0px_var(--shadow-color)] transition-transform hover:translate-x-[2px] hover:translate-y-[2px] hover:bg-[var(--muted)] hover:shadow-[2px_2px_0px_0px_var(--shadow-color)]"
       >
         <img
-          v-if="getImageUrl(post.image)"
-          :src="getImageUrl(post.image) || undefined"
+          v-if="newsImageUrl(post.image, 600, 340)"
+          :src="newsImageUrl(post.image, 600, 340)"
           :alt="post.title || ''"
           width="600"
           height="340"
@@ -82,7 +97,7 @@ useHead({
           v-if="post.publishedAt"
           class="wobbly-sm inline-flex w-fit border-2 border-[var(--border-color)] bg-[var(--accent-blue)] px-3 py-1 font-body text-sm text-white"
         >
-          {{ formatDate(post.publishedAt) }}
+          {{ formatNewsDate(post.publishedAt, routeLocale) }}
         </span>
         <p v-if="post.excerpt" class="font-body text-sm text-[var(--foreground)] opacity-70">
           {{ post.excerpt }}
@@ -102,5 +117,7 @@ useHead({
         }}
       </p>
     </div>
+
+    <NewsPagination :current-page="currentPage" :total-pages="totalPages" :locale="routeLocale" />
   </div>
 </template>

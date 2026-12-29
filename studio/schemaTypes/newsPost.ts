@@ -1,6 +1,5 @@
 /**
  * News Post document schema.
- * Copy this file into your Sanity Studio project's schemas/ folder.
  */
 import { defineType } from 'sanity';
 
@@ -28,6 +27,14 @@ export const newsPost = defineType({
       title: 'Published At',
       type: 'datetime',
       initialValue: () => new Date().toISOString(),
+    },
+    {
+      name: 'featured',
+      title: 'Featured on homepage',
+      type: 'boolean',
+      initialValue: false,
+      description:
+        'Shows this article in full at the top of the homepage. If several articles are ticked, the latest one wins; if none is ticked, the newest article is used.',
     },
     {
       name: 'author',
@@ -66,6 +73,14 @@ export const newsPost = defineType({
       title: 'title.de',
       subtitle: 'publishedAt',
       media: 'image',
+      featured: 'featured',
+    },
+    prepare({ title, subtitle, media, featured }) {
+      return {
+        title: featured ? `⭐ ${title}` : title,
+        subtitle,
+        media,
+      };
     },
   },
 });

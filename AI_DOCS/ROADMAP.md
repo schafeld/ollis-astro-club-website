@@ -29,8 +29,8 @@ Already migrated and working:
 
 ### Phase 2 — Sanity Ownership Cleanup
 
-- [ ] Move Sanity schema source of truth out of the legacy Next subfolder
-- [ ] Decide whether schemas should live in the Nuxt root or in a dedicated shared package
+- [x] Move Sanity schema source of truth out of the legacy Next subfolder (now `studio/schemaTypes/`)
+- [x] Move the Sanity Studio into this repository (`studio/`)
 - [ ] Add webhook-based invalidation or another faster content refresh strategy if needed
 
 ### Phase 3 — Vue Tooling

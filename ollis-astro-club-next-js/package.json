@@ -7,7 +7,6 @@
     "build": "next build",
     "start": "next start",
     "lint": "eslint",
-    "sync:studio": "cp lib/sanity/schemas/*.ts ../../../Sanity-cms/studio-ollis-astro-club/schemaTypes/",
     "storybook": "storybook dev -p 6006",
     "build-storybook": "rm -rf public/storybook-static && storybook build -o public/storybook-static && sed -i '' 's|<head>|<head><base href=\"/storybook-static/\" />|' public/storybook-static/index.html",
     "test": "vitest run --project unit",

@@ -10,7 +10,10 @@
     "preview": "nuxt preview",
     "start": "node .output/server/index.mjs",
     "postinstall": "nuxt prepare",
-    "slides": "node docs/slideshows/build-slideshow.mjs"
+    "slides": "node docs/slideshows/build-slideshow.mjs",
+    "studio": "npm --prefix studio run dev",
+    "studio:build": "npm --prefix studio run build",
+    "studio:install": "npm --prefix studio ci"
   },
   "dependencies": {
     "@nuxtjs/color-mode": "^4.0.0",

@@ -15,6 +15,15 @@
     "welcome": "Welcome to the Astro Club!",
     "description": "Astronomy Club at Michaelschule in Groß Reken – stars, planets, games and more!"
   },
+  "news": {
+    "topStory": "Top story",
+    "moreNews": "More news",
+    "allNews": "All news",
+    "pagination": "News pages",
+    "previous": "Previous",
+    "next": "Next",
+    "pageOf": "Page {page} of {total}"
+  },
   "info": {
     "title": "Astronomy Info",
     "links": "Links & Tips",
