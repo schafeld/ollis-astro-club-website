@@ -1,11 +1,3 @@
-<script setup lang="ts">
-const config = useRuntimeConfig();
-const { hasAnalyticsConsent } = useConsent();
-
-const measurementId = computed(() =>
-  typeof config.public.gaMeasurementId === 'string' ? config.public.gaMeasurementId : '',
-);
-
 declare global {
   interface Window {
     dataLayer: unknown[];
@@ -15,23 +7,23 @@ declare global {
 
 let loaded = false;
 
-function loadAnalytics() {
-  if (loaded || !measurementId.value) {
+function loadAnalytics(measurementId: string) {
+  if (loaded) {
     return;
   }
   loaded = true;
 
   const script = document.createElement('script');
   script.async = true;
-  script.src = `https://www.googletagmanager.com/gtag/js?id=${encodeURIComponent(measurementId.value)}`;
+  script.src = `https://www.googletagmanager.com/gtag/js?id=${encodeURIComponent(measurementId)}`;
   document.head.appendChild(script);
 
   window.dataLayer = window.dataLayer || [];
-  window.gtag = (...args: unknown[]) => {
-    window.dataLayer.push(args);
+  window.gtag = function gtag() {
+    window.dataLayer.push(arguments);
   };
   window.gtag('js', new Date());
-  window.gtag('config', measurementId.value, { anonymize_ip: true });
+  window.gtag('config', measurementId, { anonymize_ip: true });
 }
 
 function deleteCookie(name: string) {
@@ -61,18 +53,21 @@ function disableAnalytics() {
   window.location.reload();
 }
 
-watch(
-  hasAnalyticsConsent,
-  (allowed) => {
-    if (!import.meta.client) {
-      return;
-    }
-    if (allowed) {
-      loadAnalytics();
-    } else if (loaded) {
-      disableAnalytics();
-    }
-  },
-  { immediate: true },
-);
-</script>
+export default defineNuxtPlugin(() => {
+  const config = useRuntimeConfig();
+  const { hasAnalyticsConsent } = useConsent();
+
+  watch(
+    hasAnalyticsConsent,
+    (allowed) => {
+      const measurementId =
+        typeof config.public.gaMeasurementId === 'string' ? config.public.gaMeasurementId : '';
+      if (allowed && measurementId) {
+        loadAnalytics(measurementId);
+      } else if (!allowed && loaded) {
+        disableAnalytics();
+      }
+    },
+    { immediate: true },
+  );
+});

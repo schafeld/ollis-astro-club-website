@@ -6,6 +6,5 @@
     </main>
     <AppFooter />
     <CookieConsentBanner />
-    <GoogleAnalytics />
   </div>
 </template>
