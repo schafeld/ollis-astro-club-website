@@ -76,10 +76,46 @@
     "copyright": "© {year} Ollis Astro Club – Astronomie AG an der Michaelschule in Groß Reken",
     "madeBy": "von Oliver Schafeld",
     "openSource": "Open Source",
-    "impressum": "Impressum"
+    "impressum": "Impressum",
+    "privacy": "Datenschutz",
+    "cookies": "Cookie-Einstellungen"
   },
   "impressum": {
     "title": "Impressum",
     "fallback": "Diese Seite wird verwaltet von Oliver Schafeld. Weitere Informationen unter www.schafeld.com."
+  },
+  "consent": {
+    "title": "Cookies & Datenschutz",
+    "text": "Diese Website nutzt mit deiner Einwilligung Google Analytics zur anonymisierten Reichweitenmessung. Ohne deine Zustimmung werden keine Analyse-Cookies gesetzt. Details findest du in der ",
+    "privacyLink": "Datenschutzerklärung",
+    "accept": "Analyse zulassen",
+    "reject": "Nur notwendige",
+    "currentAllowed": "Aktuelle Einstellung: Analyse erlaubt.",
+    "currentDenied": "Aktuelle Einstellung: nur notwendige Cookies."
+  },
+  "privacy": {
+    "title": "Datenschutzerklärung",
+    "sections": [
+      {
+        "heading": "1. Verantwortlicher",
+        "body": "Verantwortlich für die Datenverarbeitung auf dieser Website ist Oliver Schafeld, Ollis Astro Club – Astronomie AG an der Michaelschule in Groß Reken. Die vollständigen Kontaktdaten findest du im Impressum."
+      },
+      {
+        "heading": "2. Hosting und Server-Logfiles",
+        "body": "Beim Aufruf dieser Website verarbeitet der Hosting-Anbieter automatisch Informationen in Server-Logfiles, etwa IP-Adresse, Datum und Uhrzeit des Zugriffs, aufgerufene Seite und Browsertyp. Dies ist für den technischen Betrieb erforderlich (Art. 6 Abs. 1 lit. f DSGVO) und erfolgt ohne Auswertung zu Marketingzwecken."
+      },
+      {
+        "heading": "3. Google Analytics 4",
+        "body": "Diese Website nutzt Google Analytics 4 des Anbieters Google LLC (1600 Amphitheatre Parkway, Mountain View, CA 94043, USA) zur anonymisierten Reichweitenmessung. Das Tool wird ausschließlich geladen, wenn du ausdrücklich zustimmst (Art. 6 Abs. 1 lit. a DSGVO und § 25 TDDDG). Dabei werden Cookies wie _ga und _ga_* auf deinem Gerät gespeichert, die eine Wiedererkennung deines Browsers über Besuche hinweg ermöglichen. Die IP-Adresse wird gekürzt weiterverarbeitet; eine Speicherung der vollständigen IP-Adresse findet nicht statt. Die Daten werden an Server von Google in den USA übertragen. Google ist unter dem EU-US Data Privacy Framework zertifiziert, sodass ein angemessenes Datenschutzniveau gewährleistet ist. Die Speicherdauer in Google Analytics beträgt 2 Monate. Du kannst deine Einwilligung jederzeit mit Wirkung für die Zukunft über den Link Cookie-Einstellungen im Fußbereich der Website widerrufen. Durch den Widerruf werden die Analyse-Cookies gelöscht und keine weiteren Daten an Google Analytics übertragen. Die Rechtmäßigkeit der bis zum Widerruf erfolgten Verarbeitung bleibt unberührt."
+      },
+      {
+        "heading": "4. Cookies",
+        "body": "Diese Website setzt ein technisch notwendiges Cookie (ols_consent), in dem deine Cookie-Auswahl gespeichert wird. Dieses Cookie ist für den Betrieb der Einwilligungsverwaltung erforderlich und wird nach einem halben Jahr erneut abgefragt. Analyse-Cookies werden nur mit deiner Einwilligung gesetzt."
+      },
+      {
+        "heading": "5. Deine Rechte",
+        "body": "Du hast im Rahmen der gesetzlichen Bestimmungen das Recht auf Auskunft über deine gespeicherten personenbezogenen Daten sowie auf Berichtigung, Löschung, Einschränkung der Verarbeitung und Datenübertragbarkeit. Außerdem hast du das Recht auf Beschwerde bei der zuständigen Datenschutzaufsichtsbehörde, in Nordrhein-Westfalen bei der Landesbeauftragten für Datenschutz und Informationsfreiheit NRW (www.ldi.nrw.de)."
+      }
+    ]
   }
 }

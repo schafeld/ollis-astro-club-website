@@ -56,6 +56,7 @@ export default defineNuxtConfig({
         process.env.NUXT_PUBLIC_SANITY_API_VERSION ??
         process.env.NEXT_PUBLIC_SANITY_API_VERSION ??
         '2025-03-01',
+      gaMeasurementId: process.env.NUXT_PUBLIC_GA_MEASUREMENT_ID ?? '',
     },
   },
   app: {
