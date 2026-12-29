@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import { PortableText } from '@portabletext/vue';
+import { urlFor } from '~~/lib/sanity/image';
 
 interface PortableTextBlock {
   _key?: string;
@@ -20,6 +21,12 @@ const props = withDefaults(
 );
 
 const components = {
+  types: {
+    image: (props: { value: { asset?: { _ref: string }; alt?: string } }) => {
+      const src = props.value.asset ? urlFor(props.value)?.width(800).url() : undefined;
+      return src ? h('img', { src, alt: props.value.alt || '', class: 'w-full' }) : null;
+    },
+  },
   block: {
     h1: (_props: unknown, { slots }: { slots: { default?: () => unknown } }) =>
       h('h1', { class: 'font-heading text-3xl font-bold' }, slots.default?.()),

@@ -57,7 +57,7 @@ const imageUrl = computed(() => newsImageUrl(props.post.image, 800, 450));
     <div class="mt-4 flex flex-wrap items-center gap-2">
       <span
         v-if="post.publishedAt"
-        class="wobbly-sm inline-flex border-2 border-[var(--border-color)] bg-[var(--accent-blue)] px-3 py-1 font-body text-sm text-white"
+        class="wobbly-sm inline-flex border-2 border-[var(--border-color)] bg-[var(--accent-blue)] px-3 py-1 font-body text-sm text-[var(--background)]"
       >
         {{ formatNewsDate(post.publishedAt, locale) }}
       </span>
