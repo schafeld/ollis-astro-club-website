@@ -30,6 +30,14 @@ function switchLocalePath(targetLocale: SupportedLocale) {
 
   if (supportedLocales.includes(segments[0] as SupportedLocale)) {
     segments[0] = targetLocale;
+    // Privacy policy uses a localized slug: /de/datenschutz vs. /en/privacy
+    const slugAliases: Record<string, string> = {
+      datenschutz: 'privacy',
+      privacy: 'datenschutz',
+    };
+    if (segments[1] && slugAliases[segments[1]]) {
+      segments[1] = slugAliases[segments[1]];
+    }
   } else {
     segments.unshift(targetLocale);
   }

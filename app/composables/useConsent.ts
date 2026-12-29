@@ -10,11 +10,6 @@ const CONSENT_VERSION = 1;
 const CONSENT_MAX_AGE_SECONDS = 60 * 60 * 24 * 180;
 
 export function useConsent() {
-  const config = useRuntimeConfig();
-  const analyticsEnabled = computed(
-    () => typeof config.public.gaMeasurementId === 'string' && config.public.gaMeasurementId.length > 0,
-  );
-
   const cookie = useCookie<ConsentDecision | null>(CONSENT_COOKIE_NAME, {
     maxAge: CONSENT_MAX_AGE_SECONDS,
     sameSite: 'lax',
@@ -33,9 +28,7 @@ export function useConsent() {
 
   const hasAnalyticsConsent = computed(() => decision.value?.analytics === true);
 
-  const showBanner = computed(
-    () => analyticsEnabled.value && (bannerOpen.value || decision.value === null),
-  );
+  const showBanner = computed(() => bannerOpen.value || decision.value === null);
 
   function setConsent(analytics: boolean) {
     cookie.value = { analytics, timestamp: Date.now(), version: CONSENT_VERSION };
@@ -47,7 +40,6 @@ export function useConsent() {
   }
 
   return {
-    analyticsEnabled,
     decision,
     hasAnalyticsConsent,
     showBanner,

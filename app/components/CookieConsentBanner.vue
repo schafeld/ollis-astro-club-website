@@ -7,6 +7,10 @@ const currentLocale = computed(() =>
   typeof route.params.locale === 'string' ? route.params.locale : 'de',
 );
 
+const privacyPath = computed(() =>
+  currentLocale.value === 'en' ? `/${currentLocale.value}/privacy` : `/${currentLocale.value}/datenschutz`,
+);
+
 const buttonClass =
   'wobbly-sm border-2 border-[var(--border-color)] bg-[var(--background)] px-4 py-2 text-sm font-body text-[var(--foreground)] shadow-[var(--shadow-sketch)] transition-all hover:translate-x-[2px] hover:translate-y-[2px] hover:shadow-[var(--shadow-sketch-hover)]';
 </script>
@@ -28,7 +32,7 @@ const buttonClass =
       <p class="mt-1 font-body text-sm text-[var(--foreground)]">
         {{ t('consent.text') }}
         <NuxtLink
-          :to="`/${currentLocale}/datenschutz`"
+          :to="privacyPath"
           class="text-[var(--accent-blue)] underline hover:text-[var(--accent)]"
         >
           {{ t('consent.privacyLink') }}
