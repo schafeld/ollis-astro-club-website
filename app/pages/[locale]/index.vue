@@ -91,8 +91,7 @@ useHead({
       </p>
     </section>
 
-    <!-- Below the news on mobile, above the news on desktop -->
-    <section class="order-last grid grid-cols-2 gap-4 md:order-none md:grid-cols-4">
+    <section class="hidden grid-cols-4 gap-4 md:grid">
       <NuxtLink
         v-for="section in sections"
         :key="section.href"
@@ -129,6 +128,22 @@ useHead({
         class="inline-block font-body text-lg text-[var(--accent-blue)] hover:underline"
       >
         {{ t('news.allNews') }} →
+      </NuxtLink>
+    </section>
+
+    <section class="grid grid-cols-2 gap-4 md:hidden">
+      <NuxtLink
+        v-for="section in sections"
+        :key="section.href"
+        :to="section.href"
+        class="wobbly-md border-[3px] border-[var(--border-color)] bg-[var(--background)] p-5 text-center no-underline shadow-[4px_4px_0px_0px_var(--shadow-color)] transition-transform hover:translate-x-[2px] hover:translate-y-[2px] hover:shadow-[2px_2px_0px_0px_var(--shadow-color)]"
+      >
+        <div class="flex flex-col items-center gap-2">
+          <span class="text-4xl">{{ section.emoji }}</span>
+          <span class="font-heading text-lg font-bold text-[var(--foreground)]">
+            {{ section.label }}
+          </span>
+        </div>
       </NuxtLink>
     </section>
   </div>

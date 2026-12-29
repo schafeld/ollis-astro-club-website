@@ -37,8 +37,7 @@ const { data: news } = await useAsyncData(
       queryId: 'newsList',
       params: {
         locale: routeLocale.value,
-        start: (currentPage.value - 1) * NEWS_PAGE_SIZE,
-        end: currentPage.value * NEWS_PAGE_SIZE,
+        page: String(currentPage.value),
       },
     }),
   {
@@ -59,10 +58,30 @@ if (news.value && currentPage.value > totalPages.value) {
 // Nuxt does not scroll when only the query changes: start new pages at the top, and
 // return to the previous position on back/forward.
 const { isHydrating } = useNuxtApp();
+const paginationFocusTarget = useState<string | null>('news-pagination-focus', () => null);
+const resultsHeading = ref<HTMLElement | null>(null);
+
+function rememberPaginationFocus(event: MouseEvent) {
+  if (event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) {
+    return;
+  }
+
+  const link = (event.target as Element).closest('a');
+  if (!link) return;
+
+  const url = new URL(link.href);
+  const target = `${url.pathname}${url.search}${url.hash}`;
+  if (target !== route.fullPath) paginationFocusTarget.value = target;
+}
+
 onMounted(() => {
   if (!isHydrating) {
     window.scrollTo(window.history.state?.scroll ?? { left: 0, top: 0 });
   }
+  if (paginationFocusTarget.value === route.fullPath) {
+    resultsHeading.value?.focus({ preventScroll: true });
+  }
+  paginationFocusTarget.value = null;
 });
 
 useHead({
@@ -75,7 +94,7 @@ useHead({
 
 <template>
   <div class="space-y-6">
-    <h1 class="font-heading text-3xl font-bold text-[var(--foreground)]">{{ t('nav.news') }}</h1>
+    <h1 ref="resultsHeading" tabindex="-1" class="font-heading text-3xl font-bold text-[var(--foreground)]">{{ t('nav.news') }}</h1>
 
     <div v-if="posts.length > 0" class="grid gap-6 md:grid-cols-2">
       <NuxtLink
@@ -118,6 +137,11 @@ useHead({
       </p>
     </div>
 
-    <NewsPagination :current-page="currentPage" :total-pages="totalPages" :locale="routeLocale" />
+    <NewsPagination
+      :current-page="currentPage"
+      :total-pages="totalPages"
+      :locale="routeLocale"
+      @click.capture="rememberPaginationFocus"
+    />
   </div>
 </template>
