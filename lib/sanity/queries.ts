@@ -12,7 +12,11 @@ const NEWS_ORDER = 'order(publishedAt desc, _id desc)';
 // Text is served in the requested language; German only fills in for a missing translation.
 const NEWS_PREVIEW_FIELDS = `
   _id,
-  "title": select(title[$locale] != "" => title[$locale], title.de != "" => title.de, slug.current),
+  "title": select(
+    defined(title[$locale]) && title[$locale] != "" => title[$locale],
+    defined(title.de) && title.de != "" => title.de,
+    slug.current
+  ),
   slug,
   publishedAt,
   image
