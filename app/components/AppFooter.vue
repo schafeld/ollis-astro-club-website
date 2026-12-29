@@ -1,7 +1,21 @@
 <script setup lang="ts">
 const route = useRoute();
 const { t } = useI18n();
-const { openBanner } = useConsent();
+const { openBanner, showBanner } = useConsent();
+const cookieSettingsButton = ref<HTMLButtonElement | null>(null);
+let openedCookieSettings = false;
+
+function openCookieSettings() {
+  openedCookieSettings = true;
+  openBanner();
+}
+
+watch(showBanner, (open) => {
+  if (!open && openedCookieSettings) {
+    openedCookieSettings = false;
+    cookieSettingsButton.value?.focus();
+  }
+}, { flush: 'post' });
 
 const year = new Date().getFullYear();
 const currentLocale = computed(() => (typeof route.params.locale === 'string' ? route.params.locale : 'de'));
@@ -39,9 +53,10 @@ const privacyPath = computed(() =>
       </NuxtLink>
       ·
       <button
+        ref="cookieSettingsButton"
         type="button"
         class="text-[var(--accent-blue)] underline hover:text-[var(--accent)]"
-        @click="openBanner"
+        @click="openCookieSettings"
       >
         {{ t('footer.cookies') }}
       </button>

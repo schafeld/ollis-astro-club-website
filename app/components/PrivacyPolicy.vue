@@ -8,10 +8,15 @@ const props = defineProps<{
   locale: 'de' | 'en';
 }>();
 
-const { t, tm, locale } = useI18n();
+const { t, tm, rt, locale } = useI18n();
 locale.value = props.locale;
 
-const sections = computed(() => tm('privacy.sections') as PrivacySection[]);
+const sections = computed(() =>
+  (tm('privacy.sections') as PrivacySection[]).map((section) => ({
+    heading: rt(section.heading),
+    body: rt(section.body),
+  })),
+);
 const title = computed(() => t('privacy.title'));
 
 useHead({

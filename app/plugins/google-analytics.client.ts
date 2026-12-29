@@ -38,7 +38,8 @@ function deleteCookie(name: string) {
   }
 }
 
-function disableAnalytics() {
+function disableAnalytics(measurementId: string) {
+  Object.assign(window, { [`ga-disable-${measurementId}`]: true });
   if (typeof window.gtag === 'function') {
     window.gtag('consent', 'update', { analytics_storage: 'denied' });
   }
@@ -65,7 +66,7 @@ export default defineNuxtPlugin(() => {
       if (allowed && measurementId) {
         loadAnalytics(measurementId);
       } else if (!allowed && loaded) {
-        disableAnalytics();
+        disableAnalytics(measurementId);
       }
     },
     { immediate: true },

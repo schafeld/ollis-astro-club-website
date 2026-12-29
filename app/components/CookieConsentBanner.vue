@@ -2,6 +2,13 @@
 const { t } = useI18n();
 const route = useRoute();
 const { showBanner, setConsent, decision } = useConsent();
+const rejectButton = ref<HTMLButtonElement | null>(null);
+
+watch(showBanner, (open) => {
+  if (open) {
+    rejectButton.value?.focus();
+  }
+}, { flush: 'post' });
 
 const currentLocale = computed(() =>
   typeof route.params.locale === 'string' ? route.params.locale : 'de',
@@ -42,7 +49,7 @@ const buttonClass =
         {{ decision.analytics ? t('consent.currentAllowed') : t('consent.currentDenied') }}
       </p>
       <div class="mt-3 flex flex-wrap gap-3">
-        <button type="button" :class="buttonClass" @click="setConsent(false)">
+        <button ref="rejectButton" type="button" :class="buttonClass" @click="setConsent(false)">
           {{ t('consent.reject') }}
         </button>
         <button type="button" :class="buttonClass" @click="setConsent(true)">
