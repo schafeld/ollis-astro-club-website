@@ -53,6 +53,7 @@ A blog for astronomy club news, event recaps, and educational articles.
 - title (string, localized)
 - slug (slug)
 - publishedAt (datetime)
+- featured (boolean, article shown in full on the homepage)
 - author (string)
 - body (portable text, localized)
 - mainImage (image with alt text)

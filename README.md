@@ -1,78 +1,54 @@
-# Nuxt Minimal Starter
+# Ollis Astro Club
 
-Look at the [Nuxt documentation](https://nuxt.com/docs/getting-started/introduction) to learn more.
+Website of the astronomy club ("Astronomie AG") at Michaelschule in Groß Reken, Germany: news, astronomy info, games and fun for kids and everyone else who likes stars. Live at [www.ollis-astro-club.com](https://www.ollis-astro-club.com).
 
-## Setup
+Built with [Nuxt 4](https://nuxt.com), Tailwind CSS and [Sanity](https://www.sanity.io) as CMS, in German and English.
 
-Make sure to install dependencies:
+## Quick start
+
+Requires Node.js 22.12 or newer.
 
 ```bash
-# npm
 npm install
-
-# pnpm
-pnpm install
-
-# yarn
-yarn install
-
-# bun
-bun install
+npm run dev              # website: http://localhost:3000
 ```
 
-## Development Server
-
-Start the development server on `http://localhost:3000`:
+The website also runs without a CMS and then shows placeholder texts. To manage content, create your own free Sanity project and enter its project ID in both env files:
 
 ```bash
-# npm
-npm run dev
+cp .env.example .env.local
+cp studio/.env.example studio/.env.local
 
-# pnpm
-pnpm dev
-
-# yarn
-yarn dev
-
-# bun
-bun run dev
+npm run studio:install
+npm run studio           # CMS: http://localhost:3333
 ```
 
-## Production
+Step-by-step guide: [AI_DOCS/SANITY.md](AI_DOCS/SANITY.md).
 
-Build the application for production:
+## Commands
 
-```bash
-# npm
-npm run build
+| Command | Purpose |
+|---|---|
+| `npm run dev` | Website with hot reload |
+| `npm run build` / `npm run start` | Production build / serve it |
+| `npm run studio` | Sanity Studio with hot reload |
+| `npm run studio:build` | Check that the Studio builds |
+| `npm run slides -- <deck.md>` | Build a slideshow |
 
-# pnpm
-pnpm build
+## Project structure
 
-# yarn
-yarn build
-
-# bun
-bun run build
+```text
+app/         pages, components, layout, styles
+lib/         Sanity and NASA integration
+server/      API endpoints
+messages/    interface texts (de, en)
+studio/      Sanity Studio with the content types
+docs/        slideshows
+AI_DOCS/     architecture, CMS, deployment and planning docs
+ollis-astro-club-next-js/   old Next.js version, for reference only
 ```
 
-Locally preview production build:
-
-```bash
-# npm
-npm run preview
-
-# pnpm
-pnpm preview
-
-# yarn
-yarn preview
-
-# bun
-bun run preview
-```
-
-Check out the [deployment documentation](https://nuxt.com/docs/getting-started/deployment) for more information.
+Deployment is described in [AI_DOCS/DEPLOYMENT.md](AI_DOCS/DEPLOYMENT.md).
 
 ## Slideshows
 

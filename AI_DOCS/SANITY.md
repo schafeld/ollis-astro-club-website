@@ -1,126 +1,147 @@
-# Sanity.io CMS Integration
+# Sanity CMS
 
-## Overview
+News, links, the homepage texts and the impressum are managed in [Sanity](https://www.sanity.io). Everything needed for it is in this repository:
 
-The root Nuxt app uses Sanity as a headless CMS for localized content. The current integration is intentionally small and framework-native:
+| Part | Folder | What it does |
+|---|---|---|
+| Studio | `studio/` | The editing interface, including all content types (schema) |
+| Website integration | `lib/sanity/` | Reads the content and hands it to the pages |
 
-- `@sanity/client` for GROQ fetches
-- `@sanity/image-url` for image URLs
-- `@portabletext/vue` for rich text rendering
-
-## Current Nuxt Integration
-
-```text
-Sanity Content Lake
-    ↓ GROQ queries
-Nuxt root app
-    ├── lib/sanity/env.ts
-    ├── lib/sanity/client.ts
-    ├── lib/sanity/queries.ts
-    ├── lib/sanity/image.ts
-    └── app/components/sanity/PortableTextRenderer.vue
-```
-
-## Active CMS-backed Pages
-
-- homepage
-- `/[locale]/news`
-- `/[locale]/news/[slug]`
-- `/[locale]/info/links`
-- `/[locale]/impressum`
-
-## Query Strategy
-
-Localized fields are selected through `$locale` in GROQ projections.
-
-Example:
-
-```groq
-*[_type == "newsPost" && defined(slug.current)]
-| order(publishedAt desc)[0...20]{
-  _id,
-  "title": title[$locale],
-  slug,
-  publishedAt,
-  "excerpt": excerpt[$locale],
-  image
-}
-```
-
-The locale value comes from the route param in the page component.
-
-## File Structure
+The content itself is stored in a Sanity project ("Content Lake"), not in Git. Whoever runs a copy of this website creates their own project.
 
 ```text
-lib/sanity/
-  env.ts
-  client.ts
-  queries.ts
-  image.ts
-
-app/components/sanity/
-  PortableTextRenderer.vue
+Studio (studio/)  ──writes──▶  Sanity project  ──GROQ queries──▶  Nuxt server  ──▶  Browser
 ```
 
-## Environment Variables
+The browser never talks to Sanity for content: it asks the Nuxt server (`/api/sanity/query`), which only runs the queries defined in `lib/sanity/queries.ts`. That is why the website needs **no API token and no CORS entry**, only a **public** dataset. Images are loaded directly from Sanity's CDN.
 
-The Nuxt app accepts both Nuxt-native and legacy Next-style public env names:
+## Set up your own copy
 
-```dotenv
-NUXT_PUBLIC_SANITY_PROJECT_ID=your-project-id
-NUXT_PUBLIC_SANITY_DATASET=production
+You need Node.js (22.12 or newer) and a free Sanity account.
 
-# Optional
-NUXT_PUBLIC_SANITY_API_VERSION=2025-03-01
+### 1. Create a Sanity project
 
-# Compatibility aliases also work
-NEXT_PUBLIC_SANITY_PROJECT_ID=your-project-id
-NEXT_PUBLIC_SANITY_DATASET=production
-NEXT_PUBLIC_SANITY_API_VERSION=2025-03-01
+In the repository root:
+
+```bash
+npx sanity@latest login
+npx sanity@latest projects create "My Astro Club" --dataset=production --dataset-visibility=public
 ```
 
-The root `nuxt.config.ts` loads the root `.env.local` before creating runtime config, so these values work both locally and in production deploys.
+Or click through it at [sanity.io/manage](https://www.sanity.io/manage). Note the **project ID**. In a public dataset, everyone can read published content; drafts stay private.
 
-## Fallback Behavior
+### 2. Configure the website and the Studio
 
-If no Sanity project ID is configured, `sanityFetch()` returns `null` and the page-level code falls back to static or placeholder UI. This keeps the site usable even if CMS access is not configured.
-
-## Schema Source of Truth
-
-The root Nuxt app does not currently contain the Sanity schema files.
-
-The schema source of truth still lives in the legacy Next.js subfolder:
-
-```text
-ollis-astro-club-next-js/lib/sanity/schemas/
+```bash
+cp .env.example .env.local
+cp studio/.env.example studio/.env.local
 ```
 
-That is still the directory to use when syncing schema files into the separate Sanity Studio repository.
+Enter the same project ID and dataset in both files:
 
-## Current Document Types in Use
+| File | Variables |
+|---|---|
+| `.env.local` | `NUXT_PUBLIC_SANITY_PROJECT_ID`, `NUXT_PUBLIC_SANITY_DATASET` |
+| `studio/.env.local` | `SANITY_STUDIO_PROJECT_ID`, `SANITY_STUDIO_DATASET` |
 
-- `homepage`
-- `newsPost`
-- `link`
-- `impressum`
+Both files are ignored by Git. The project ID and dataset name are not secret, but never put tokens into variables starting with `NUXT_PUBLIC_` or `SANITY_STUDIO_`: they end up in public JavaScript files.
 
-These are queried by the root Nuxt app through `lib/sanity/queries.ts`.
+### 3. Start both
 
-## Images and Rich Text
+```bash
+npm install
+npm run dev              # website: http://localhost:3000
 
-- Sanity images are transformed with `lib/sanity/image.ts`
-- Portable Text content is rendered through `app/components/sanity/PortableTextRenderer.vue`
+npm run studio:install   # once, and after changes to studio/package-lock.json
+npm run studio           # Studio: http://localhost:3333 (second terminal)
+```
 
-## Operational Notes
+Log in to the Studio with the account that owns the project.
 
-- The currently configured production dataset contains live content for news and links.
-- After the Nuxt root migration, CMS content appears correctly once the root `.env.local` contains the Sanity project ID and dataset.
-- Public Sanity env vars are build-time values for the client bundle, so changes require rebuilding the app.
+### 4. Add the first content
 
-## Future Cleanup
+Create and **publish** in the Studio:
 
-Still worth doing later:
+1. one **Homepage** document (title, subtitle, description)
+2. one **Impressum** document
+3. some **News Posts** and **Links**
 
-- move Sanity schemas into a Nuxt-owned location or a dedicated shared package
-- add webhook-based revalidation if faster publish-to-site updates are needed
-- add explicit response typing per query if the Sanity layer grows
+The website works without any content too: texts then come from `messages/*.json`, and empty lists show a placeholder.
+
+## Content types
+
+Defined in `studio/schemaTypes/`, the only place where the schema is maintained.
+
+| Type | Used on | Notes |
+|---|---|---|
+| `homepage` | `/[locale]` | Create only one |
+| `newsPost` | `/[locale]`, `/[locale]/news`, `/[locale]/news/[slug]` | Needs a slug to appear |
+| `link` | `/[locale]/info/links` | Sorted by `sortOrder` |
+| `impressum` | `/[locale]/impressum` | Create only one |
+| `localizedString`, `localizedBlock` | inside the types above | Text fields with `de` and `en` |
+
+Content is written for children (3rd grade and up): simple, fun and encouraging.
+
+### Languages
+
+Every text has a German and an English field; the page language decides which one is shown. In news, German fills in if the English text is missing. Links, homepage and impressum have no such fallback, so fill in both languages there.
+
+### Featured news on the homepage
+
+The homepage shows one article in full, followed by the four most recent other articles. The checkbox **Featured on homepage** in a news post controls the top spot:
+
+- one article ticked: that article is shown
+- several ticked: the one with the latest "Published At" date wins
+- none ticked: the newest article is shown
+
+Ticked articles have a ⭐ in the Studio list. As with every change, press **Publish**; the website shows it on the next page load.
+
+The news page lists all articles, newest first, six per page (`NEWS_PAGE_SIZE` in `lib/news.ts`).
+
+## Add or change a content type
+
+1. Edit or add a file in `studio/schemaTypes/`; register new types in `studio/schemaTypes/index.ts`.
+2. Add or extend the query in `lib/sanity/queries.ts`, including its entry in `SANITY_QUERIES`.
+3. Load it in the page with `useAsyncData()` and `sanityFetch({ queryId, params })`.
+4. Check with `npm run studio:build` and `npm run build`.
+
+New fields are empty in existing documents until someone edits them, so queries must cope with missing values.
+
+## Website integration
+
+| File | Purpose |
+|---|---|
+| `lib/sanity/env.ts` | Project ID, dataset and API version from the runtime config |
+| `lib/sanity/client.ts` | `sanityFetch()` for pages, `fetchFromSanity()` for the server |
+| `lib/sanity/queries.ts` | All GROQ queries, as an allowlist |
+| `lib/sanity/image.ts` | Image URLs in the required size |
+| `lib/news.ts` | News types, page size, news links and dates |
+| `server/api/sanity/query.post.ts` | Endpoint for browser requests |
+| `app/components/sanity/PortableTextRenderer.vue` | Renders rich text |
+
+The older names `NEXT_PUBLIC_SANITY_PROJECT_ID`, `NEXT_PUBLIC_SANITY_DATASET` and `NEXT_PUBLIC_SANITY_API_VERSION` also work for the website.
+
+## Production
+
+- **Website:** put the variables into `.env.local` on the server **before** building. They are baked in at build time, so rebuild after changing them. See [DEPLOYMENT.md](DEPLOYMENT.md).
+- **Studio:** running it locally is enough, because it writes straight to the Sanity project. To give other editors access without a local setup, host it for free at `<name>.sanity.studio`:
+
+  ```bash
+  cd studio
+  npx sanity@latest deploy
+  ```
+
+  Schema changes then need another deploy to reach the hosted Studio. Invite editors at [sanity.io/manage](https://www.sanity.io/manage).
+
+The website deployment does not install or build the Studio.
+
+## Troubleshooting
+
+| Problem | Solution |
+|---|---|
+| `SANITY_STUDIO_PROJECT_ID is missing` | Create `studio/.env.local` (step 2) and restart the Studio |
+| Website shows placeholders only | Check the project ID in the root `.env.local`, restart `npm run dev` or rebuild |
+| Studio has content, website does not | Publish the documents; check that the dataset is public and the same in both files |
+| A news post does not appear | It needs a slug and must be published |
+| Studio reports a CORS error | Only `localhost:3333` is allowed by default. For other addresses, run in `studio/`: `npx sanity cors add <address> --credentials` |
+| A new field is missing in the Studio | Restart `npm run studio`; deploy again if the Studio is hosted |

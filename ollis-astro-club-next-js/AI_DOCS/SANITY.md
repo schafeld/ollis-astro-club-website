@@ -1,5 +1,7 @@
 # Sanity.io CMS Integration
 
+> **Outdated:** the Studio and the schema now live in `studio/` in the repository root, and `sync:studio` no longer exists. Current guide: [AI_DOCS/SANITY.md](../../AI_DOCS/SANITY.md).
+
 ## Overview
 
 This project uses [Sanity.io](https://www.sanity.io/) as a headless CMS for managing bilingual (German/English) content. The integration uses:

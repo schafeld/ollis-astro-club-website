@@ -9,7 +9,7 @@ This repository root now contains the primary Nuxt 4 application for Ollis Astro
 - Framework: Nuxt 4 with Vue 3 and TypeScript
 - Design system: hand-drawn styling loaded from `app/globals.css`
 - i18n: German and English via `@nuxtjs/i18n`, with translations imported from `messages/de.json` and `messages/en.json`
-- CMS: Sanity content fetched through the local `lib/sanity/*` layer
+- CMS: Sanity content fetched through the local `lib/sanity/*` layer; the Sanity Studio lives in `studio/`
 - Theme: `@nuxtjs/color-mode`
 
 ## Commands
@@ -19,6 +19,7 @@ This repository root now contains the primary Nuxt 4 application for Ollis Astro
 - `npm run build` is the required validation command after any meaningful route or config change.
 - `npm run start` serves the built Nuxt Nitro server and is the command used by PM2 in deployment.
 - `npm run preview` runs the production output locally.
+- `npm run studio:install` / `npm run studio` / `npm run studio:build` install, start (port 3333) and build the Sanity Studio. It has its own `package.json` and lockfile and is not part of the website deployment.
 - `npm run slides -- <deck.md>` builds a Markdown file into a single-file HTML slideshow (zero-dependency script in `docs/slideshows/`, independent of the Nuxt app; see `docs/slideshows/README.md`).
 
 ## Current Architecture
@@ -29,6 +30,8 @@ This repository root now contains the primary Nuxt 4 application for Ollis Astro
 - Locale routes: `app/pages/[locale]/**`
 - Runtime config and Sanity env mapping: `lib/sanity/env.ts`
 - Sanity client, queries, and image helper: `lib/sanity/client.ts`, `lib/sanity/queries.ts`, `lib/sanity/image.ts`
+- News types, paging and formatting helpers: `lib/news.ts`; news components: `app/components/news/*`
+- Sanity Studio and schema (single source of truth): `studio/`, `studio/schemaTypes/`
 - Portable Text renderer: `app/components/sanity/PortableTextRenderer.vue`
 
 ## Open-Source Copyright Rule (hard rule)
@@ -43,7 +46,7 @@ This repository root now contains the primary Nuxt 4 application for Ollis Astro
 - Prefer implementing new work in this Nuxt app instead of the old Next.js app.
 - Use the old Next.js pages in `ollis-astro-club-next-js/` only as the source of behavior, copy, and route shape.
 - Preserve locale-prefixed routes such as `/de/news` and `/en/news`.
-- Keep the separate Sanity Studio workflow unchanged. The schema source of truth for the old Next app still lives in `ollis-astro-club-next-js/lib/sanity/schemas/`.
+- Change the CMS schema only in `studio/schemaTypes/`, together with the matching query in `lib/sanity/queries.ts`. Setup and workflow: `AI_DOCS/SANITY.md`.
 - Translation JSON files are now local to the Nuxt root under `messages/`.
 - Reuse the existing logo asset name: `/logo-astro-club-300x300.png`.
 
@@ -57,12 +60,14 @@ This repository root now contains the primary Nuxt 4 application for Ollis Astro
   - `NUXT_PUBLIC_SANITY_API_VERSION` or `NEXT_PUBLIC_SANITY_API_VERSION`
 - Root `.env.local` is loaded directly by the Nuxt config so deployment and local development can keep using the repo-root env file.
 - NASA APOD is read from the keyless `https://science.nasa.gov/wp-json/wp/v2/apod-basic` feed (see `lib/nasa/apod.ts`).
+- Studio env vars are separate: `SANITY_STUDIO_PROJECT_ID` and `SANITY_STUDIO_DATASET` in `studio/.env.local`. Never hardcode a project ID.
 - Content pages should use `useAsyncData()` with the local Sanity helpers instead of calling the client directly in templates.
 - Rich text should render through `app/components/sanity/PortableTextRenderer.vue`.
 
 ## Validation Expectations
 
 - After editing routes, layout, i18n config, or Sanity integration, run `npm run build`.
+- After editing `studio/`, run `npm run studio:build`.
 - Non-blocking sourcemap warnings from Nuxt and Tailwind are currently expected during builds.
 - If a route references a static asset, ensure the asset exists in this app's `public/` directory.
 
@@ -70,8 +75,8 @@ This repository root now contains the primary Nuxt 4 application for Ollis Astro
 
 Already migrated:
 
-- homepage
-- news list
+- homepage with featured and latest news
+- news list with pagination
 - news detail
 - info landing page
 - info links

@@ -1,6 +1,5 @@
 /**
  * Homepage singleton document schema.
- * Copy this file into your Sanity Studio project's schemas/ folder.
  */
 import { defineType } from 'sanity';
 
@@ -14,7 +13,7 @@ export const homepage = defineType({
       name: 'title',
       title: 'Title',
       type: 'localizedString',
-      description: 'Main heading on the homepage (e.g. "Olli\'s Astro Club")',
+      description: 'Main heading on the homepage (e.g. "Olli\'s Astro-Club")',
     },
     {
       name: 'subtitle',

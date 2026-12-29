@@ -1,6 +1,5 @@
 /**
  * Reusable localizedBlock schema type for bilingual (de/en) rich text (Portable Text).
- * Copy this file into your Sanity Studio project's schemas/ folder.
  */
 import { defineType } from 'sanity';
 

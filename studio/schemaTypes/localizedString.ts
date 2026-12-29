@@ -1,6 +1,5 @@
 /**
  * Reusable localizedString schema type for bilingual (de/en) string fields.
- * Copy this file into your Sanity Studio project's schemas/ folder.
  */
 import { defineType } from 'sanity';
 

@@ -34,7 +34,8 @@ function switchLocalePath(targetLocale: SupportedLocale) {
     segments.unshift(targetLocale);
   }
 
-  return `/${segments.join('/')}`;
+  // Keep the query, e.g. the page number of the news list
+  return { path: `/${segments.join('/')}`, query: route.query };
 }
 
 function toggleTheme() {

@@ -47,6 +47,6 @@ Maintain the planning documents in `/AI_DOCS` as living documentation for the cu
 
 1. **Framework:** The active website now uses **Nuxt 4** at the repository root.
 2. **Legacy app:** The previous Next.js implementation has been moved to `ollis-astro-club-next-js/` and should be treated as reference code only.
-3. **Sanity.io:** CMS integration is active in the Nuxt root app, but the schema source of truth still lives in the legacy Next subfolder.
+3. **Sanity.io:** CMS integration is active in the Nuxt root app, and the Sanity Studio with the schema lives in `studio/`.
 4. **Deployment:** The production server now deploys the root Nuxt app and runs it via Nitro under PM2.
 5. **Auth0:** Still planned, not fully wired in the active Nuxt app yet.

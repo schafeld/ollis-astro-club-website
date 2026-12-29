@@ -15,6 +15,15 @@
     "welcome": "Willkommen beim Astro Club!",
     "description": "Astronomie AG an der Michaelschule in Groß Reken – Sterne, Planeten, Spiele und mehr!"
   },
+  "news": {
+    "topStory": "Top-News",
+    "moreNews": "Weitere News",
+    "allNews": "Alle News",
+    "pagination": "Seiten der News",
+    "previous": "Zurück",
+    "next": "Weiter",
+    "pageOf": "Seite {page} von {total}"
+  },
   "info": {
     "title": "Astronomie-Infos",
     "links": "Links & Tipps",

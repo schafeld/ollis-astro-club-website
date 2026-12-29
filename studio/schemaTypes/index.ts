@@ -1,9 +1,6 @@
 /**
- * Export all schema types for use in Sanity Studio's sanity.config.ts.
- *
- * In your Studio config:
- *   import { schemaTypes } from './schemas'
- *   schema: { types: schemaTypes }
+ * All schema types of the Studio, registered in ../sanity.config.ts.
+ * This folder is the only source of truth for the CMS schema.
  */
 export { localizedString } from './localizedString';
 export { localizedBlock } from './localizedBlock';

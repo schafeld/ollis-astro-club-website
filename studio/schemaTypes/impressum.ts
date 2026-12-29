@@ -1,6 +1,5 @@
 /**
  * Impressum (Legal Notice) singleton document schema.
- * Copy this file into your Sanity Studio project's schemas/ folder.
  */
 import { defineType } from 'sanity';
 

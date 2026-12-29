@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { newsPagePath, newsPostPath, type HomepageNews } from '~~/lib/news';
 import { sanityFetch } from '~~/lib/sanity/client';
 
 interface HomePageContent {
@@ -22,16 +23,34 @@ if (!supportedLocales.includes(routeLocale.value as SupportedLocale)) {
 const { t, locale } = useI18n();
 locale.value = routeLocale.value;
 
-const { data } = await useAsyncData(
-  () => `homepage-${routeLocale.value}`,
-  () =>
-    sanityFetch<HomePageContent>({
-      queryId: 'homepage',
-      params: { locale: routeLocale.value },
-    }),
-  {
-    watch: [routeLocale],
-  },
+const [{ data }, { data: news }] = await Promise.all([
+  useAsyncData(
+    () => `homepage-${routeLocale.value}`,
+    () =>
+      sanityFetch<HomePageContent>({
+        queryId: 'homepage',
+        params: { locale: routeLocale.value },
+      }),
+    {
+      watch: [routeLocale],
+    },
+  ),
+  useAsyncData(
+    () => `homepage-news-${routeLocale.value}`,
+    () =>
+      sanityFetch<HomepageNews>({
+        queryId: 'homepageNews',
+        params: { locale: routeLocale.value },
+      }),
+    {
+      watch: [routeLocale],
+    },
+  ),
+]);
+
+const featuredPost = computed(() => news.value?.featured ?? null);
+const morePosts = computed(() =>
+  (news.value?.latest ?? []).filter((post) => post._id !== featuredPost.value?._id).slice(0, 4),
 );
 
 const title = computed(() => data.value?.title ?? t('home.title'));
@@ -54,7 +73,7 @@ useHead({
 </script>
 
 <template>
-  <div class="space-y-10">
+  <div class="flex flex-col gap-10">
     <section class="flex flex-col items-center gap-4 text-center">
       <img
         src="/logo-astro-club-300x300.png"
@@ -72,7 +91,8 @@ useHead({
       </p>
     </section>
 
-    <section class="grid grid-cols-2 gap-4 md:grid-cols-4">
+    <!-- Below the news on mobile, above the news on desktop -->
+    <section class="order-last grid grid-cols-2 gap-4 md:order-none md:grid-cols-4">
       <NuxtLink
         v-for="section in sections"
         :key="section.href"
@@ -85,6 +105,30 @@ useHead({
             {{ section.label }}
           </span>
         </div>
+      </NuxtLink>
+    </section>
+
+    <section v-if="featuredPost" class="space-y-6" :aria-label="t('nav.news')">
+      <NewsArticle
+        :post="featuredPost"
+        :locale="routeLocale"
+        :label="t('news.topStory')"
+        :to="newsPostPath(routeLocale, featuredPost.slug.current)"
+        heading-tag="h2"
+      />
+
+      <div v-if="morePosts.length > 0" class="space-y-4">
+        <h2 class="font-heading text-2xl font-bold text-[var(--foreground)]">
+          {{ t('news.moreNews') }}
+        </h2>
+        <NewsPreviewList :posts="morePosts" :locale="routeLocale" />
+      </div>
+
+      <NuxtLink
+        :to="newsPagePath(routeLocale)"
+        class="inline-block font-body text-lg text-[var(--accent-blue)] hover:underline"
+      >
+        {{ t('news.allNews') }} →
       </NuxtLink>
     </section>
   </div>
