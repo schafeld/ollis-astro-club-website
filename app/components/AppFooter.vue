@@ -1,6 +1,7 @@
 <script setup lang="ts">
 const route = useRoute();
 const { t } = useI18n();
+const { analyticsEnabled, openBanner } = useConsent();
 
 const year = new Date().getFullYear();
 const currentLocale = computed(() => (typeof route.params.locale === 'string' ? route.params.locale : 'de'));
@@ -26,6 +27,23 @@ const currentLocale = computed(() => (typeof route.params.locale === 'string' ? 
       >
         {{ t('footer.impressum') }}
       </NuxtLink>
+      ·
+      <NuxtLink
+        :to="`/${currentLocale}/datenschutz`"
+        class="text-[var(--accent-blue)] underline hover:text-[var(--accent)]"
+      >
+        {{ t('footer.privacy') }}
+      </NuxtLink>
+      <template v-if="analyticsEnabled">
+        ·
+        <button
+          type="button"
+          class="text-[var(--accent-blue)] underline hover:text-[var(--accent)]"
+          @click="openBanner"
+        >
+          {{ t('footer.cookies') }}
+        </button>
+      </template>
     </p>
   </footer>
 </template>

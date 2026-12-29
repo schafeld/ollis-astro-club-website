@@ -76,10 +76,46 @@
     "copyright": "© {year} Ollis Astro Club – Astronomy Club at Michaelschule in Groß Reken",
     "madeBy": "by Oliver Schafeld",
     "openSource": "Open Source",
-    "impressum": "Legal Notice"
+    "impressum": "Legal Notice",
+    "privacy": "Privacy Policy",
+    "cookies": "Cookie Settings"
   },
   "impressum": {
     "title": "Legal Notice (Impressum)",
     "fallback": "This page is managed by Oliver Schafeld. For more information visit www.schafeld.com."
+  },
+  "consent": {
+    "title": "Cookies & Privacy",
+    "text": "With your consent, this website uses Google Analytics to measure reach in anonymized form. Without your consent, no analytics cookies are set. You can find details in the ",
+    "privacyLink": "Privacy Policy",
+    "accept": "Allow analytics",
+    "reject": "Essential only",
+    "currentAllowed": "Current setting: analytics allowed.",
+    "currentDenied": "Current setting: essential cookies only."
+  },
+  "privacy": {
+    "title": "Privacy Policy",
+    "sections": [
+      {
+        "heading": "1. Controller",
+        "body": "The controller for data processing on this website is Oliver Schafeld, Ollis Astro Club – Astronomy Club at Michaelschule in Groß Reken. You can find the full contact details in the Legal Notice (Impressum)."
+      },
+      {
+        "heading": "2. Hosting and Server Log Files",
+        "body": "When you visit this website, the hosting provider automatically processes information in server log files, such as IP address, date and time of access, pages requested and browser type. This is necessary for the technical operation of the site (Art. 6(1)(f) GDPR) and is not evaluated for marketing purposes."
+      },
+      {
+        "heading": "3. Google Analytics 4",
+        "body": "This website uses Google Analytics 4 by Google LLC (1600 Amphitheatre Parkway, Mountain View, CA 94043, USA) to measure reach in anonymized form. The tool is only loaded if you expressly consent (Art. 6(1)(a) GDPR and § 25 TDDDG). Cookies such as _ga and _ga_* are then stored on your device, enabling your browser to be recognized across visits. The IP address is processed in shortened form only; the full IP address is not stored. Data is transferred to servers operated by Google in the United States. Google is certified under the EU-US Data Privacy Framework, ensuring an adequate level of data protection. The retention period in Google Analytics is 2 months. You can withdraw your consent at any time with effect for the future via the Cookie Settings link in the footer of the website. Upon withdrawal, the analytics cookies are deleted and no further data is transmitted to Google Analytics. The lawfulness of processing carried out before the withdrawal remains unaffected."
+      },
+      {
+        "heading": "4. Cookies",
+        "body": "This website uses one technically necessary cookie (ols_consent) in which your cookie selection is stored. This cookie is required to operate the consent management and is asked for again after six months. Analytics cookies are only set with your consent."
+      },
+      {
+        "heading": "5. Your Rights",
+        "body": "Within the legal framework, you have the right to obtain information about your stored personal data, as well as the right to rectification, erasure, restriction of processing and data portability. You also have the right to lodge a complaint with the competent data protection supervisory authority, in North Rhine-Westphalia this is the State Commissioner for Data Protection and Freedom of Information NRW (www.ldi.nrw.de)."
+      }
+    ]
   }
 }
